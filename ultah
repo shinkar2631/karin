@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Karin 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  color: white;
+}
+
+/* glass effect */
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* halaman */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  transition: 1s;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+/* kado */
+.gift {
+  font-size: 100px;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-15px); }
+}
+
+/* bunga + love */
+.fall {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* tombol */
+button {
+  margin-top: 20px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 10px #ff4d6d;
+}
+
+/* typewriter */
+#text {
+  max-width: 600px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* foto */
+img {
+  width: 250px;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 0 30px pink;
+}
+
+/* glow text */
+.glow {
+  text-shadow: 0 0 10px white, 0 0 20px pink;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="giftPage" class="page">
+  <div class="card">
+    <h2>🎁 Ada sesuatu buat Karin...</h2>
+    <div class="gift" onclick="openGift()">🎁</div>
+    <p>Klik kadonya yaa 😆</p>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="mainPage" class="page hidden">
+  <div class="card">
+    <h1 class="glow">🎂 Happy Birthday Karin 🎂</h1>
+    <h3>20 Tahun - 26 Maret 💖</h3>
+    <p id="text"></p>
+    <button onclick="showFinal()">Klik ini yaa 💖</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="finalPage" class="page hidden">
+  <div class="card">
+    <h1 class="glow">💖 I LOVE U BB ❤ 💖</h1>
+    <img src="karin.jpg">
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let message = `Haiii Karin yang paling lucu, paling gemes, dan paling spesial 💖
+
+Hari ini kamu naik level ke 20 tahun 🎉
+tapi tenang... kamu tetep kecil di hatiku 😝
+
+Semoga kamu makin bahagia, makin cantik, dan makin sayang aku 😎💕
+
+Makasih udah jadi bagian paling indah dalam hidup aku 💞
+yang selalu bikin hari aku lebih berwarna 🌈
+
+Kalau hidup itu game, kamu itu hadiah terbaik yang aku dapet 🎮🎁
+
+Aku harap semua mimpi kamu tercapai ✨
+dan aku selalu ada di setiap cerita kamu 💖
+
+Happy Birthday Karin 💕`;
+
+let i = 0;
+
+function typeWriter() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 40);
+  }
+}
+
+function openGift() {
+  document.getElementById("giftPage").classList.add("hidden");
+  document.getElementById("mainPage").classList.remove("hidden");
+  document.getElementById("music").play();
+  typeWriter();
+  startEffect();
+}
+
+function showFinal() {
+  document.getElementById("mainPage").classList.add("hidden");
+  document.getElementById("finalPage").classList.remove("hidden");
+}
+
+function startEffect() {
+  setInterval(() => {
+    let el = document.createElement("div");
+    el.className = "fall";
+    el.innerHTML = Math.random() > 0.5 ? "🌸" : "💖";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 8000);
+  }, 250);
+}
+</script>
+
+</body>
+</html>
